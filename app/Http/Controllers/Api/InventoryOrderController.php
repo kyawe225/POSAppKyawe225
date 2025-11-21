@@ -7,13 +7,11 @@ use App\Http\Repository\IInventoryOrderRepository;
 use App\Http\Requests\InventoryOrderCreateRequest;
 use App\Http\Requests\InventoryOrderUpdateRequest;
 
-
 class InventoryOrderController extends Controller
 {
-    public function __construct(protected readonly IInventoryOrderRepository $repository)
-    {
-
-    }
+    public function __construct(
+        protected readonly IInventoryOrderRepository $repository,
+    ) {}
 
     public function index()
     {
@@ -47,14 +45,15 @@ class InventoryOrderController extends Controller
         return response()->json($response);
     }
 
-    public function check(){
-        $validated= request()->validate([
-            "cupon_code"=>"required|string",
-            "subtotal"=> "required|decimal:2"
+    public function check()
+    {
+        $validated = request()->validate([
+            "cupon_code" => "required|string",
+            "subtotal" => "required|decimal:2",
         ]);
         $cupon_code = request()->input("cupon_code");
         $subtotal = request()->input("subtotal");
-        $response = $this->repository->check($cupon_code,$subtotal);
+        $response = $this->repository->check($cupon_code, $subtotal);
         return response()->json($response);
     }
 }
