@@ -1,0 +1,18 @@
+# .dockerignore (Important for performance and security)
+.git
+.github
+.gitignore
+README.md
+Dockerfile
+docker-compose.yml
+.dockerignore
+.env.example
+node_modules
+vendor
+storage/logs
+storage/framework/cache
+storage/framework/sessions
+storage/framework/views
+bootstrap/cache
+.phpunit.result.cache
+tests
